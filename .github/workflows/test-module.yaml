@@ -47,7 +47,7 @@ jobs:
             any::withr
             any::data.table
             any::terra
-            github::PredictiveEcology/reproducible@29209d04fc6e3a4353b7c4a41bd133c82bec81b7
+            github::PredictiveEcology/reproducible@91352a43faa17729735092b5f5f151af082f18b9
             github::FOR-CAST/anthroDisturbanceUtils@7c846be45c7cd5cea48b233cd8c21fa45a3610a3
 
       - name: Run tests
