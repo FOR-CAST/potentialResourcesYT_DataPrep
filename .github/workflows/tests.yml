@@ -94,9 +94,16 @@ jobs:
           options(repos = c(CRAN = "https://packagemanager.posit.co/cran/__linux__/noble/2026-01-05"))
           if (!requireNamespace("remotes", quietly = TRUE)) install.packages("remotes")
           # helpers shared by the anthropogenic disturbance modules, at a fixed commit
-          remotes::install_github("FOR-CAST/anthroDisturbanceUtils",
-                                  ref = "7c846be45c7cd5cea48b233cd8c21fa45a3610a3",
+          adu_sha <- "7c846be45c7cd5cea48b233cd8c21fa45a3610a3"
+          remotes::install_github("FOR-CAST/anthroDisturbanceUtils", ref = adu_sha,
                                   upgrade = "never", force = TRUE)
+          # install_github() only warns when an install fails: stop unless the pin is installed
+          sha <- if (nzchar(system.file(package = "anthroDisturbanceUtils"))) {
+            utils::packageDescription("anthroDisturbanceUtils")$RemoteSha
+          }
+          if (!identical(sha, adu_sha)) {
+            stop("anthroDisturbanceUtils is not installed at commit ", adu_sha, call. = FALSE)
+          }
           RS
 
       - name: Ensure Require present
